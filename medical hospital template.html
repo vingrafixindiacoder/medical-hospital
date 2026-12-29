@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marigold Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #2e2e55;
+  --ink-deep: #A92835;
+  --paper: #fcfdfe;
+  --leaf: #f2f7fb;
+  --line: rgba(3, 58, 99, 0.14);
+  --sun: #A92835;
+  --sun-hover: #761C25;
+  --on: #ffffff;
+  --muted: #526777;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font: 17px/1.62 'Google Sans Flex', system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Google Sans Flex', system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+}
+h1 { font-size: clamp(2.5rem, 5.8vw, 4.4rem); }
+h2 { font-size: clamp(1.85rem, 3.4vw, 2.5rem); margin-bottom: 28px; }
+h3 { font-size: 1.18rem; margin-bottom: 6px; }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+section { padding: 72px 0; scroll-margin-top: 84px; }
+.section-rule { border-top: 1px solid var(--line); padding-top: 72px; }
+
+/* Frosted Sticky Nav */
+.nav-shell {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(252, 253, 254, 0.88);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  align-items: center;
+  min-height: 70px;
+  padding: 12px 24px;
+}
+
+nav b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 1.35rem 'Google Sans Flex', system-ui, sans-serif;
+  margin-right: auto;
+  letter-spacing: -0.02em;
+}
+
+nav a:not(.btn) {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.2s var(--ease);
+}
+nav a:not(.btn):hover { color: var(--ink); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sun);
+  color: var(--on);
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.22s var(--ease), background 0.22s var(--ease);
+}
+.btn:hover { background: var(--sun-hover); transform: translateY(-2px); }
+
+/* Hero */
+.hero {
+	background:
+    radial-gradient(60% 90% at 56% 50%, rgba(255, 255, 255, 0.28), transparent 70%),
+    linear-gradient(105deg, var(--bg-left) 0%, var(--bg-mid) 52%, var(--bg-right) 100%);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 48px;
+  align-items: center;
+  padding-top: 52px;
+  padding-bottom: 68px;
+}
+.kicker {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.hero p { margin: 20px 0 30px; max-width: 44ch; color: var(--muted); }
+
+.photo {
+  background: linear-gradient(160deg, #edf5fa 0%, #dbe9f4 100%);
+
+  height: 440px;
+  overflow: hidden;
+}
+.photo img { object-position: center top; }
+
+/* Moving Text Marquee Strip */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--leaf);
+  padding: 16px 0;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.marquee-dot { opacity: 0.45; }
+
+@keyframes marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Open Editorial Grids */
+.grid { display: grid; gap: 32px 36px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.band {
+  background: var(--leaf);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.item { border-top: 2px solid var(--ink); padding-top: 16px; }
+.item p, .muted { color: var(--muted); font-size: 0.98rem; }
+
+.media-item .ph {
+  background: linear-gradient(145deg, #e7f1f8, #d8e7f2);
+  color: var(--ink);
+  border-radius: 14px;
+  height: 204px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  margin-bottom: 14px;
+  transition: transform 0.35s var(--ease);
+}
+.media-item:hover .ph { transform: translateY(-3px); }
+.media-item .ph img { object-position: center top; }
+
+/* Stats Strip */
+.stat { border-left: 1px solid var(--line); padding-left: 24px; }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.big {
+  font: 500 clamp(2.3rem, 4.2vw, 3.4rem)/1.05 'Google Sans Flex', system-ui, sans-serif;
+  color: var(--ink-deep);
+  margin-bottom: 6px;
+}
+
+/* Fees Table */
+table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line); }
+tbody tr:hover { background: rgba(3, 58, 99, 0.025); }
+td { padding: 18px 2px; border-bottom: 1px solid var(--line); font-size: 1.04rem; }
+td:last-child { text-align: right; font-weight: 600; color: var(--ink-deep); white-space: nowrap; }
+
+/* Quotes */
+blockquote {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 2px solid var(--ink);
+  padding: 2px 0 2px 22px;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: var(--ink-deep);
+}
+blockquote footer {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* FAQ Accordion */
+.faq-list { border-top: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); }
+summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 18px 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "+";
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--muted);
+  transition: transform 0.25s var(--ease);
+}
+details[open] summary::after { transform: rotate(45deg); color: var(--ink); }
+details p { padding: 0 2px 18px; color: var(--muted); max-width: 65ch; }
+/* Visit Section */
+.visit-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px 32px;
+  margin-bottom: 32px;
+}
+.visit-head h2 { margin-bottom: 0; }
+.visit-head .muted { max-width: 42ch; }
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px 44px;
+  align-items: start;
+}
+
+.visit-photo {
+  border-radius: 14px;
+  height: 240px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  background: linear-gradient(145deg, #e7f1f8, #d8e7f2);
+}
+
+.visit-copy h3 { margin-bottom: 6px; }
+.visit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.94rem;
+}
+
+.visit-link {
+  font-weight: 600;
+  color: var(--ink-deep);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.visit-link:hover { color: var(--sun-hover); }
+
+.visit-hours {
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+}
+.visit-hours h3 { margin-bottom: 14px; }
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.98rem;
+}
+.hours-row strong {
+  font-weight: 600;
+  color: var(--ink-deep);
+  white-space: nowrap;
+}
+.visit-note {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin-top: 18px;
+}
+/* Footer */
+footer.site-footer {
+  background: var(--leaf);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding: 36px 0;
+  font-size: 0.92rem;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 640px) {
+  .stat { border-left: 0; padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="nav-shell">
+  <nav class="wrap" aria-label="Primary">
+    <b>✚ Marigold Clinic</b>
+    <a href="#about">About</a>
+    <a href="#care">Care</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#blog">Blog</a>
+    <a href="#fees">Fees</a>
+    <a href="#visit">Visit</a>
+    <a class="btn" href="#visit">Book a visit</a>
+  </nav>
+</div>
+
+<header class="wrap hero">
+  <div class="reveal">
+    <div class="kicker">Neighbourhood family medicine</div>
+    <h1>A doctor who has time to listen</h1>
+    <p>Family medicine, tests and specialist advice under one roof, with appointments that start when they say they will.</p>
+    <a class="btn" href="#visit">Book a visit</a>
+  </div>
+  <div class="photo reveal">
+    <img src="https://images.pexels.com/photos/6627919/pexels-photo-6627919.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Doctor at Marigold Clinic">
+  </div>
+</header>
+
+<div class="marquee" aria-label="Clinic highlights">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      <span>Advanced healing</span><span class="marquee-dot" aria-hidden="true">✳</span>
+      <span>Compassionate care</span><span class="marquee-dot" aria-hidden="true">✳</span>
+      <span>Unhurried consultations</span><span class="marquee-dot" aria-hidden="true">✳</span>
+      <span>Same-day urgent slots</span><span class="marquee-dot" aria-hidden="true">✳</span>
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      <span>Advanced healing</span><span class="marquee-dot">✳</span>
+      <span>Compassionate care</span><span class="marquee-dot">✳</span>
+      <span>Unhurried consultations</span><span class="marquee-dot">✳</span>
+      <span>Same-day urgent slots</span><span class="marquee-dot">✳</span>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2 class="reveal">Why families choose us</h2>
+    <div class="grid">
+      <div class="item reveal"><h3>Unhurried visits</h3><p>Longer slots, so you can finish your questions.</p></div>
+      <div class="item reveal"><h3>Clear explanations</h3><p>You leave knowing your plan and next step.</p></div>
+      <div class="item reveal"><h3>Joined-up records</h3><p>Your tests and notes stay together.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="care">
+  <div class="wrap section-rule">
+    <h2 class="reveal">What we can help with</h2>
+    <div class="grid">
+      <div class="item reveal"><h3>Everyday health</h3><p>Fevers, aches, infections and the questions you’ve been putting off.</p></div>
+      <div class="item reveal"><h3>Long-term conditions</h3><p>Regular reviews for diabetes, blood pressure and asthma.</p></div>
+      <div class="item reveal"><h3>Heart and skin</h3><p>Specialist clinics every week, with referrals from your own doctor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid">
+    <div class="stat reveal"><div class="big">12</div><p class="muted">years in the neighbourhood</p></div>
+    <div class="stat reveal"><div class="big">6</div><p class="muted">doctors on the team</p></div>
+    <div class="stat reveal"><div class="big">Same day</div><p class="muted">slots for urgent concerns</p></div>
+  </div>
+</section>
+
+<section id="doctors">
+  <div class="wrap">
+    <h2 class="reveal">Meet the doctors</h2>
+    <div class="grid">
+      <div class="media-item reveal">
+        <div class="ph"><img src="https://images.pexels.com/photos/6627919/pexels-photo-6627919.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Dr. Sample One"></div>
+        <h3>Dr. Sample One</h3><p class="muted">Family medicine</p>
+      </div>
+      <div class="media-item reveal"><div class="ph">Photo</div><h3>Dr. Sample Two</h3><p class="muted">Cardiology</p></div>
+      <div class="media-item reveal"><div class="ph">Photo</div><h3>Dr. Sample Three</h3><p class="muted">Dermatology</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fees">
+  <div class="wrap section-rule">
+    <h2 class="reveal">Fees you can see before you come</h2>
+    <table class="reveal">
+      <tbody>
+        <tr><td>General consultation</td><td>₹600</td></tr>
+        <tr><td>Follow-up within 7 days</td><td>₹300</td></tr>
+        <tr><td>Specialist consultation</td><td>₹1,200</td></tr>
+        <tr><td>Basic health check</td><td>₹1,800</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap section-rule">
+    <h2 class="reveal">From our patients</h2>
+    <div class="grid">
+      <blockquote class="reveal">
+        “The doctor explained my reports in words I understood.”
+        <footer>Sample patient</footer>
+      </blockquote>
+      <blockquote class="reveal">
+        “I booked in the morning and was seen before lunch.”
+        <footer>Sample patient</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="locations">
+  <div class="wrap section-rule">
+    <h2 class="reveal">Our centres</h2>
+    <div class="grid">
+      <div class="media-item reveal"><div class="ph">North centre photo</div><h3>North centre</h3><p class="muted">12 Example Road</p></div>
+      <div class="media-item reveal"><div class="ph">South centre photo</div><h3>South centre</h3><p class="muted">34 Sample Street</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="wrap section-rule">
+    <h2 class="reveal">Health reading</h2>
+    <div class="grid">
+      <div class="media-item reveal"><div class="ph">Health reading photo</div><h3>Preparing for a check-up</h3><p class="muted">What to bring and what to ask.</p></div>
+      <div class="media-item reveal"><div class="ph">Photo</div><h3>Sleep and your health</h3><p class="muted">Simple habits to discuss with your doctor.</p></div>
+      <div class="media-item reveal"><div class="ph">Photo</div><h3>Managing seasonal colds</h3><p class="muted">When rest is enough and when to visit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap section-rule">
+    <h2 class="reveal">Common questions</h2>
+    <div class="faq-list reveal">
+      <details>
+        <summary>Do I need an appointment?</summary>
+        <p>Booking is best. Call us about urgent concerns.</p>
+      </details>
+      <details>
+        <summary>What should I bring?</summary>
+        <p>Past reports and a list of your medicines.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band reveal" id="visit">
+  <div class="wrap">
+    <div class="visit-head">
+      <div>
+        <div class="kicker">Plan your visit</div>
+        <h2>A welcoming space, close to home.</h2>
+      </div>
+      <p class="muted">Find the clinic, check our hours and bring any recent reports or a list of medicines you take.</p>
+    </div>
+
+    <div class="visit-grid">
+      <article class="visit-location">
+        <div class="visit-photo">
+          <img src="https://images.pexels.com/photos/1170979/pexels-photo-1170979.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Bright modern clinic reception area">
+        </div>
+        <div class="visit-copy">
+          <h3>North centre</h3>
+          <p class="muted">12 Example Road<br>Neighbourhood, City, PIN</p>
+          <div class="visit-meta">
+            <span class="muted">Reception &amp; consultations</span>
+            <a class="visit-link" href="#visit">Get directions ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="visit-hours">
+        <h3>Opening hours</h3>
+        <div class="hours-row"><span>Monday – Friday</span><strong>9 am – 7 pm</strong></div>
+        <div class="hours-row"><span>Saturday</span><strong>9 am – 2 pm</strong></div>
+        <div class="hours-row"><span>Sunday</span><strong>Closed</strong></div>
+        <p class="muted visit-note">For urgent concerns, please call ahead to check availability. If you are experiencing a medical emergency, contact local emergency services.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+    <div class="wrap">
+      Marigold Clinic is a fictional business. All information on this page is for illustrative purposes only.
+      <a href="https://agrawebstudiohindi-production.up.railway.app/" target="_blank" rel="noopener noreferrer">Agra Web Studio</a>
+    </div>
+</footer>
+
+<script>
+(() => {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+  els.forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
